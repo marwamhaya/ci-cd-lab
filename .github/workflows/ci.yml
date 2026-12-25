@@ -39,3 +39,11 @@ jobs:
           path: |
             coverage/
             reports/
+
+  container:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build application image
+        run: docker build -t ci-cd-lab-web:ci .

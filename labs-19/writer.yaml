@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: products-writer
+  namespace: lab-storage
+spec:
+  restartPolicy: Never
+  containers:
+    - name: writer
+      image: ci-cd-lab-web:latest
+      imagePullPolicy: Never
+      command: ["node", "-e"]
+      args:
+        - |
+          const fs = require('node:fs');
+          fs.writeFileSync('/data/products.json', JSON.stringify([
+            {id: 1, name: 'Notebook'}, {id: 2, name: 'Pencil'}
+          ]));
+          console.log('Wrote two products');
+      volumeMounts:
+        - name: products
+          mountPath: /data
+  volumes:
+    - name: products
+      persistentVolumeClaim:
+        claimName: products

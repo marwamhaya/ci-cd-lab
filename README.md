@@ -69,5 +69,9 @@ These examples use the existing Node.js application. The separate
 microservices exercises, including Compose and Kubernetes manifests.
 See its README for commands and verification results.
 
+The ConfigMap exercise is in `labs-18/` and the local persistent-volume
+exercise is in `labs-19/`. The CI workflow also builds the application
+image after tests pass. It does not publish images to a registry.
+
 Database persistence, registry publishing and security-focused exercises
 remain incomplete.

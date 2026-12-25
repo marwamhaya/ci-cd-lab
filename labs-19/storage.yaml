@@ -1,0 +1,35 @@
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: lab-manual
+provisioner: kubernetes.io/no-provisioner
+volumeBindingMode: Immediate
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: lab-storage-pv
+spec:
+  capacity:
+    storage: 3Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: lab-manual
+  hostPath:
+    path: /mnt/data/ci-cd-lab-storage
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: products
+  namespace: lab-storage
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: lab-manual
+  volumeName: lab-storage-pv
+  resources:
+    requests:
+      storage: 3Gi

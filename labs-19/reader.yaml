@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: products-reader
+  namespace: lab-storage
+spec:
+  restartPolicy: Never
+  containers:
+    - name: reader
+      image: ci-cd-lab-web:latest
+      imagePullPolicy: Never
+      command: ["node", "-e"]
+      args:
+        - |
+          const fs = require('node:fs');
+          const products = JSON.parse(fs.readFileSync('/data/products.json', 'utf8'));
+          if (products.length < 2) throw new Error('Missing products');
+          console.log(JSON.stringify(products));
+      volumeMounts:
+        - name: products
+          mountPath: /data
+          readOnly: true
+  volumes:
+    - name: products
+      persistentVolumeClaim:
+        claimName: products

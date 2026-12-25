@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "jest"
+    "start": "node app.js",
+    "test": "jest --verbose",
+    "test:coverage": "node scripts/prepare-reports.js && jest --coverage --json --outputFile=reports/results.json"
   },
   "keywords": [],
   "author": "",
